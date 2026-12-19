@@ -1,26 +1,88 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --mint: #38fcc5;
+  --blush: #ffa8b7;
+  --orchid: #eb49eb;
+  --ink: #090a0f;
+  --ink-2: #1b2735;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-mint: var(--mint);
+  --color-blush: var(--blush);
+  --color-orchid: var(--orchid);
+  --color-ink: var(--ink);
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-dancing), cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* The gradient sits on <html> so the fixed star layer (z-index -10) shows above it */
+html {
+  background: radial-gradient(ellipse at bottom, var(--ink-2) 0%, var(--ink) 100%) fixed var(--ink);
+  color: #f2f3f5;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+/* The signature look kept from the old portfolio: Dancing Script with a mint → blush gradient */
+.text-gradient {
+  background: linear-gradient(to right, var(--mint), var(--blush));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  /* Script letters overhang their box; padding keeps the gradient from clipping them */
+  padding: 0.08em 0.12em 0.18em;
+  margin: -0.08em -0.12em -0.18em;
+}
+
+.bg-gradient-brand {
+  background: linear-gradient(to right, var(--mint), var(--blush));
+}
+
+.btn-glow {
+  background: linear-gradient(to bottom right, var(--orchid), var(--blush));
+}
+
+@keyframes star-drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-2000px); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
